@@ -26,6 +26,8 @@ const tags = document.querySelectorAll(".tag");
 tags.forEach((tag) => tag.addEventListener("click", () => {
   tags.forEach((t) => t.setAttribute("aria-pressed", t === tag));
   const [l, b] = litters[tag.dataset.l] || nextHTML;
+  const color = tag.style.getPropertyValue('--c');
+  label.closest('.letter-card').style.setProperty('--thread', color === '#ffffff' ? '#e3ddcf' : color);
   label.textContent = l;
   body.innerHTML = b;
 }));
@@ -38,7 +40,7 @@ document.querySelectorAll("[data-litter]").forEach((a) => a.addEventListener("cl
 document.querySelectorAll("[data-breed]").forEach((b) => b.addEventListener("click", () => {
   document.querySelector(`input[name="breed"][value="${b.dataset.breed}"]`).checked = true;
   b.classList.add("is-picked");
-  document.getElementById("waitlist").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("waitlist").scrollIntoView();
 }));
 
 // Concept only: the form never sends anything.
